@@ -48,109 +48,17 @@ my-facts-workspace/
     └── ... (one directory per module)
 ```
 
-For more detail on the `experiments/` directory, head [here](EXPERIMENTS.md)
+For more detail on the `experiments/` directory, head [here](EXPERIMENTS.md).
+
 ---
 
 ## ii. Downloading module input data
 
 This section describes how to download and organize input data for modules in the FACTS 2 ecosystem for use with `facts-experiment-builder`.
 
-Input data can be stored anywhere on your machine — it does not need to live inside your workspace. The scripts below assume a standard layout with a `data/` directory inside your workspace root. If your data is stored elsewhere, adjust the paths accordingly and pass the correct paths to `feb setup-experiment` via `--module-specific-input-data` and `--shared-input-data`.
+Input data can be stored anywhere on your machine — it does not need to live inside your workspace. The download commands assume a standard layout with a `data/` directory inside your workspace root. If your data is stored elsewhere, adjust the paths accordingly and pass the correct paths to `feb setup-experiment` via `--module-specific-input-data` and `--shared-input-data`.
 
-Run the following from your **workspace root**:
-
-```shell
-mkdir -p data/module_specific_input_data
-mkdir -p data/shared_input_data
-```
-
-### Downloading shared input data
-
-GRD fingerprint data (note: how this is handled is subject to change in the future):
-```bash
-curl -L https://zenodo.org/record/7478192/files/grd_fingerprints_data.tgz -o data/shared_input_data/grd_fingerprints_data.tgz
-tar -xzf data/shared_input_data/grd_fingerprints_data.tgz -C data/shared_input_data
-```
-
-Location file (example with New York):
-```bash
-echo "New_York	12	40.70	-74.01" > data/shared_input_data/location.lst
-```
-
-### Downloading module-specific input data for all modules
-
-The input data for each module is available at the Zenodo records shown below. You can also find this information in the README.md of each module in https://github.com/fact-sealevel and in the module's entry in the [facts-module-registry](https://github.com/fact-sealevel/facts-module-registry).
-
-> [!NOTE]
-> For copy & paste scripts to download input data for individual modules, head to the [module-specific input data downloads](module_input_data_downloads.md) page.
-
-```bash
-# Create a sub-directory for each module & download that module's data
-# note: some modules, such as ipccar5 and emulandice2, share common input directories for multiple commands, ie. input data for both ipccar5-glaciers and ipccar5-icesheets is in ipccar5
-mkdir -p data/module_specific_input_data/fair-temperature
-curl -L https://zenodo.org/record/7478192/files/fair_temperature_fit_data.tgz -o data/module_specific_input_data/fair-temperature/fair_temperature_fit_data.tgz
-tar -xzf data/module_specific_input_data/fair-temperature/fair_temperature_fit_data.tgz -C data/module_specific_input_data/fair-temperature
-curl -L https://zenodo.org/record/7478192/files/fair_temperature_preprocess_data.tgz -o data/module_specific_input_data/fair-temperature/fair_temperature_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/fair-temperature/fair_temperature_preprocess_data.tgz -C data/module_specific_input_data/fair-temperature
-
-mkdir -p data/module_specific_input_data/fair2-climate
-curl -L https://zenodo.org/records/11506798/files/fair2_climate_project_data.tgz -o data/module_specific_input_data/fair2-climate/fair2_climate_project_data.tgz
-tar -xzf data/module_specific_input_data/fair2-climate/fair2_climate_project_data.tgz -C data/module_specific_input_data/fair2-climate
-
-mkdir -p data/module_specific_input_data/fittedismip-gris
-curl -L https://zenodo.org/record/7478192/files/FittedISMIP_icesheet_fit_data.tgz -o data/module_specific_input_data/fittedismip-gris/FittedISMIP_icesheet_fit_data.tgz
-tar -xzf data/module_specific_input_data/fittedismip-gris/FittedISMIP_icesheet_fit_data.tgz -C data/module_specific_input_data/fittedismip-gris
-
-mkdir -p data/module_specific_input_data/bamber19-icesheets
-curl -L https://zenodo.org/record/7478192/files/bamber19_icesheets_preprocess_data.tgz -o data/module_specific_input_data/bamber19-icesheets/bamber19_icesheets_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/bamber19-icesheets/bamber19_icesheets_preprocess_data.tgz -C data/module_specific_input_data/bamber19-icesheets
-
-mkdir -p data/module_specific_input_data/deconto21-ais
-curl -L https://zenodo.org/record/7478192/files/deconto21_AIS_preprocess_data.tgz -o data/module_specific_input_data/deconto21-ais/deconto21_AIS_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/deconto21-ais/deconto21_AIS_preprocess_data.tgz -C data/module_specific_input_data/deconto21-ais
-
-mkdir -p data/module_specific_input_data/ipccar5
-curl -L https://zenodo.org/record/7478192/files/ipccar5_glaciers_project_data.tgz -o data/module_specific_input_data/ipccar5/ipccar5_glaciers_project_data.tgz
-tar -xzf data/module_specific_input_data/ipccar5/ipccar5_glaciers_project_data.tgz -C data/module_specific_input_data/ipccar5
-
-mkdir -p data/module_specific_input_data/ipccar5
-curl -L https://zenodo.org/record/7478192/files/ipccar5_icesheets_project_data.tgz -o data/module_specific_input_data/ipccar5/ipccar5_icesheets_project_data.tgz
-tar -xzf data/module_specific_input_data/ipccar5/ipccar5_icesheets_project_data.tgz -C data/module_specific_input_data/ipccar5
-
-mkdir -p data/module_specific_input_data/larmip-ais
-curl -L https://zenodo.org/record/7478192/files/larmip_icesheet_fit_data.tgz -o data/module_specific_input_data/larmip-ais/larmip_icesheet_fit_data.tgz
-tar -xzf data/module_specific_input_data/larmip-ais/larmip_icesheet_fit_data.tgz -C data/module_specific_input_data/larmip-ais
-curl -L https://zenodo.org/record/7478192/files/larmip_icesheet_project_data.tgz -o data/module_specific_input_data/larmip-ais/larmip_icesheet_project_data.tgz
-tar -xzf data/module_specific_input_data/larmip-ais/larmip_icesheet_project_data.tgz -C data/module_specific_input_data/larmip-ais
-
-mkdir -p data/module_specific_input_data/ssp-landwaterstorage
-curl -L https://zenodo.org/record/7478192/files/ssp_landwaterstorage_preprocess_data.tgz -o data/module_specific_input_data/ssp-landwaterstorage/ssp_landwaterstorage_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/ssp-landwaterstorage/ssp_landwaterstorage_preprocess_data.tgz -C data/module_specific_input_data/ssp-landwaterstorage
-curl -L https://zenodo.org/record/7478192/files/ssp_landwaterstorage_postprocess_data.tgz -o data/module_specific_input_data/ssp-landwaterstorage/ssp_landwaterstorage_postprocess_data.tgz
-tar -xzf data/module_specific_input_data/ssp-landwaterstorage/ssp_landwaterstorage_postprocess_data.tgz -C data/module_specific_input_data/ssp-landwaterstorage
-
-mkdir -p data/module_specific_input_data/tlm-sterodynamics
-curl -L https://zenodo.org/record/7478192/files/tlm_sterodynamics_preprocess_data.tgz -o data/module_specific_input_data/tlm-sterodynamics/tlm_sterodynamics_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/tlm-sterodynamics/tlm_sterodynamics_preprocess_data.tgz -C data/module_specific_input_data/tlm-sterodynamics
-curl -L https://zenodo.org/record/7478192/files/tlm_sterodynamics_cmip6_data.tgz -o data/module_specific_input_data/tlm-sterodynamics/tlm_sterodynamics_cmip6_data.tgz
-tar -xzf data/module_specific_input_data/tlm-sterodynamics/tlm_sterodynamics_cmip6_data.tgz -C data/module_specific_input_data/tlm-sterodynamics
-
-mkdir -p data/module_specific_input_data/ebm3-thermalexpansion
-curl -L https://zenodo.org/records/11506798/files/ebm3_thermal_expansion_data.tgz -o data/module_specific_input_data/ebm3-thermalexpansion/ebm3_thermal_expansion_data.tgz
-tar -xzf data/module_specific_input_data/ebm3-thermalexpansion/ebm3_thermal_expansion_data.tgz -C data/module_specific_input_data/ebm3-thermalexpansion
-
-mkdir -p data/module_specific_input_data/kopp14-verticallandmotion
-curl -L https://zenodo.org/record/7478192/files/kopp14_verticallandmotion_preprocess_data.tgz -o data/module_specific_input_data/kopp14-verticallandmotion/kopp14_verticallandmotion_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/kopp14-verticallandmotion/kopp14_verticallandmotion_preprocess_data.tgz -C data/module_specific_input_data/kopp14-verticallandmotion
-
-mkdir -p data/module_specific_input_data/oelsmann24-verticallandmotion
-curl -L https://zenodo.org/records/18199757/files/oelsmann24_vlm_data.tar.gz -o data/module_specific_input_data/oelsmann24-verticallandmotion/oelsmann24_vlm_data.tar.gz
-tar -xzf data/module_specific_input_data/oelsmann24-verticallandmotion/oelsmann24_vlm_data.tar.gz -C data/module_specific_input_data/oelsmann24-verticallandmotion
-
-mkdir -p data/module_specific_input_data/nzinsargps-verticallandmotion
-curl -L https://zenodo.org/record/7478192/files/NZInsarGPS_verticallandmotion_preprocess_data.tgz -o data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGPS_verticallandmotion_preprocess_data.tgz
-tar -xzf data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGPS_verticallandmotion_preprocess_data.tgz -C data/module_specific_input_data/nzinsargps-verticallandmotion
-```
+For detailed instructions of how to download module input data and copy-paste examples you can use to download and organize the data, see the **[Module input data overview](https://fact-sealevel.github.io/getting_started/downloading_input_data/)** in the main FACTS documentation. Each module has its own section there, named after its `module_name`.
 
 ---
 
@@ -162,7 +70,9 @@ After downloading input data, run `feb check-data` from your workspace root to v
 feb check-data --data-dir data
 ```
 
-This scans `data/module_specific_input_data/` for any module directories you have downloaded, checks that every expected input file is present according to the module registry, and also checks `data/shared_input_data/`. It reports a ✓ or ✗ per module, lists any missing files by path, and flags any subdirectories that don't correspond to a known module.
+By default, this scans `data/module_specific_input_data/` for any module directories you have downloaded, checks that every expected input file is present according to the module registry, and also checks `data/shared_input_data/`. It reports a ✓ or ✗ per module, lists any missing files by path, and flags any subdirectories that don't correspond to a known module. 
+
+If `--data-dir` is not specified it defaults to `./data`. Pass alternative paths for `--module-specific-input-data` and `--shared-input-data` if your data is not stored in the standard layout.
 
 Example output:
 
@@ -178,15 +88,14 @@ Shared inputs:          data/shared_input_data
 Shared input data:
 ✓ shared_input_data (3/3 files present)
 
-To download missing files, see docs/module_input_data_downloads.md in the
-facts-experiment-builder repo. To see exactly which filenames a module expects,
-check the module's YAML in facts-module-registry.
+To download missing files, see the module input data page on the FACTS docs site:
+https://fact-sealevel.github.io/getting_started/downloading_input_data/
+To see exactly which filenames a module expects, check the module's YAML in
+facts-module-registry.
 
 - - - - - - - - -  1 module(s) have missing files  - - - - - - - - -
 
 3 module(s) checked — 2 complete, 1 with missing files
 ```
-
-If `--data-dir` is not specified it defaults to `./data`. You can override individual paths with `--module-specific-input-data` and `--shared-input-data` if your data is not in the standard layout.
 
 Once all modules that you plan to run show ✓, you are ready to create experiments. Head to the facts-experiment-builder [README](../README.md#create-an-experiment) for an example of how to create a new experiment with `feb setup-experiment`.
