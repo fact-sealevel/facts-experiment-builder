@@ -59,9 +59,13 @@ def init(registry_url: str) -> None:
     _print_step_result(4, ".facts-workspace marker", result.marker_file)
 
     console.print("\n[primary]Step 5:[/primary] Input data")
+    # URL on its own line so terminal wrapping can't split it.
     console.print(
-        "[muted]  Note: Guidance for downloading module input data will be available "
-        "in a future update.[/muted]"
+        "[muted]  Note: Download commands for shared and module-specific input data "
+        "are on the FACTS docs site:[/muted]"
+    )
+    console.print(
+        "[muted]  https://fact-sealevel.github.io/getting_started/downloading_input_data/[/muted]"
     )
 
     console.rule(
