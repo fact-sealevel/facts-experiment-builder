@@ -4,9 +4,8 @@ This page is for people who want to change `facts-experiment-builder` (FEB) itse
 
 It shows the overall shape, not every function. Once you know which part you need, the docstrings in the source fill in the details. If you run into problems or questions, don't hesitate to raise an issue or reach out to [emarshall@impactlab.org](emarshall@impactlab.org). 
 
-> **Other contributor pages**
-> - Adding a **module** to the ecosystem (writing its module YAML): see the [module contributor documentation](https://github.com/fact-sealevel/facts-module-registry/blob/main/module_contributor_documentation.md) in `facts-module-registry`.
-> - Packaging a module's **input data**: see [Packaging input data for a new module](CONTRIBUTING_MODULE_DATA.md).
+> **Other contributor pages**  
+> Adding a **module** to the ecosystem: see the [module contributor documentation](https://fact-sealevel.github.io/module_contributor_docs/) in the FACTS documentation.
 
 ---
 
