@@ -158,10 +158,19 @@ def main(
 
     if any_missing:
         console.print()
+        # The URL gets its own line so Rich's terminal wrapping can't split it
+        # (a split URL isn't clickable). Keep this wording in sync with the
+        # sample output in docs/SETUP.md § iii.
         console.print(
-            "[muted]To download missing files, see docs/module_input_data_downloads.md "
-            "in the facts-experiment-builder repo. To see exactly which filenames a module "
-            "expects, check the module's YAML in facts-module-registry.[/muted]"
+            "[muted]To download missing files, see the module input data page on the "
+            "FACTS docs site:[/muted]"
+        )
+        console.print(
+            "[muted]https://fact-sealevel.github.io/getting_started/downloading_input_data/[/muted]"
+        )
+        console.print(
+            "[muted]To see exactly which filenames a module expects, check the module's "
+            "YAML in facts-module-registry.[/muted]"
         )
 
     if result.unrecognized_dirs:
